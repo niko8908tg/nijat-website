@@ -6,17 +6,18 @@ import madonnaCover from "./assets/books/goodreads/27793819.jpg";
 
 export const profile = {
   name: "Nijat Mahmudov",
+  title: "Electrical Engineer",
   intro: "This is where I share what I’ve been working on and what I’ve learned.",
   secondary: "Start with my projects, or take a look at my literature notes.",
-  current: "Currently building a personal archive.",
-  location: "Baku, Azerbaijan",
-  email: "nicatmahmudov1440@gmail.com",
+  current: "Currently an M.Sc. student at University College London.",
+  location: "London, United Kingdom",
+  email: "nijat.mahmudov.26@ucl.ac.uk",
 };
 
 export const updates = [
-  { title: "Projects section updated with recent research work", date: "Jul 2026", targetPage: "projects" },
-  { title: "Literature Review updated with foundational paper notes", date: "Jun 2026", targetPage: "reviews" },
-  { title: "Travel Map updated with new locations and visits", date: "May 2026", targetPage: "map" },
+  { title: "CV updated with UCL and the MIT Energy Initiative", date: "Dec 2026", targetPage: "cv" },
+  { title: "Research page updated with my undergraduate thesis", date: "Dec 2026", targetPage: "research" },
+  { title: "Literature Review updated with datacenter & power electronics notes", date: "Dec 2026", targetPage: "reviews" },
 ];
 
 export const books = [
@@ -46,24 +47,38 @@ export const quests = [
 export const projects = [
   {
     number: "01",
-    title: "Neural Population Dynamics in the Mouse Visual Cortex",
-    kind: "Computational Neuroscience",
+    title: "Dynamic Equivalent Modelling of Complex Electrical Distribution Networks",
+    kind: "Undergraduate Thesis",
     year: "2026",
-    description: "Engineered a Poisson GLM in Python to analyze 25 visual cortex neurons at 1 ms resolution, modeling temporal dependencies and inter-neuron interactions.",
+    description: "Developed dynamic equivalent models for complex electrical distribution networks, using MATLAB/Simulink and DIgSILENT PowerFactory for modelling and analysis.",
   },
   {
     number: "02",
-    title: "CLANE — Spatiotemporal Action Recognition on Neuromorphic Hardware",
-    kind: "Neuromorphic Computing",
-    year: "2025",
-    description: "Developed an end-to-end SCNN + CLP-SNN spiking pipeline on Loihi 2 for online class-incremental learning from event cameras, achieving 16× lower latency and energy vs Jetson Orin.",
+    title: "MIL-STD-1553 to Ethernet Bridge Board",
+    kind: "Turkish Aerospace (TUSAŞ)",
+    year: "2026",
+    description: "Designed a bridge board around an STM32 microcontroller and a HI-3584 transceiver, with TVS protection and EMI filtering for MIL-STD-461 requirements, on a 4-layer PCB in Altium Designer.",
   },
   {
     number: "03",
-    title: "EEG-Based Brain-Body Interface for GVS Control",
-    kind: "Neuroengineering & BCI",
-    year: "2024",
-    description: "Built a real-time BBI classifying EEG motor imagery (left/right) and converting output into galvanic vestibular stimulation (GVS) via wireless UDP with sub-300ms latency.",
+    title: "USB-to-UART Converter with Automatic RS-232/485/422 Switching",
+    kind: "Baykar Technologies",
+    year: "2026",
+    description: "Designed an STM32F407-based converter that switches protocols automatically, and developed its schematics and PCB layout with a focus on signal integrity.",
+  },
+  {
+    number: "04",
+    title: "12-Layer FPGA + DDR Memory PCB",
+    kind: "ITU Microelectronics Lab",
+    year: "2024–26",
+    description: "Designed a 12-layer PCB integrating an FPGA and DDR memory in Mentor Xpedition, applying layout practices for power supplies, sensing circuits, differential pairs and length-matched traces.",
+  },
+  {
+    number: "05",
+    title: "RISC-V Architecture Project",
+    kind: "Computer Architecture",
+    year: "ITU",
+    description: "Worked on a RISC-V architecture project as part of my undergraduate engineering studies.",
   },
 ];
 
@@ -74,279 +89,254 @@ export const posters = [
   { title: "A Room for Ideas", year: "2024", color: "#49688a" },
 ];
 
+
+const scholar = (query) => `https://scholar.google.com/scholar?q=${encodeURIComponent(query)}`;
+
 export const literatureCategories = [
   {
-    title: "Computational & Theoretical Neuroscience",
-    subtitle: "Readings focused on understanding neural population dynamics, encoding schemes, and biological modeling.",
+    title: "Datacenter Energy & Grid Impact",
+    subtitle: "How much electricity datacenters actually use, how fast that is growing, and what it means for the grid.",
     papers: [
       {
-        id: "dayan-abbott-2001",
+        id: "masanet-2020",
         number: "01",
-        title: "Dayan & Abbott (2001) – Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems",
-        authors: "Peter Dayan and L.F. Abbott",
-        publication: "MIT Press (2001)",
-        kind: "Theoretical Neuroscience",
-        year: "2001",
-        url: "https://mitpress.mit.edu/9780262541855/theoretical-neuroscience/",
-        details: {
-          whyReading: "When I first reached out to Prof. Giacomo Indiveri about the NSC program, one of his immediate recommendations was to build a firmer grounding in theoretical neuroscience, specifically pointing to Dayan & Abbott. Coming from an electrical engineering background, I knew how to implement spiking models in SystemVerilog, but I wanted to understand the mathematical and statistical theory behind neural coding rather than just treating spikes as digital pulses.",
-          concepts: [
-            {
-              heading: "Neural Encoding & Spike Statistics",
-              text: "Moving beyond simple rate coding to model firing rates as stochastic point processes (Poisson processes)."
-            },
-            {
-              heading: "Receptive Field Modeling & GLMs",
-              text: "How linear-nonlinear-Poisson (LNP) cascades and Generalized Linear Models (GLMs) estimate spike probabilities based on stimulus history and spike-train memory."
-            },
-            {
-              heading: "Adaptation & Plasticity",
-              text: "Mathematical formulations of how single-neuron thresholds adapt over time and how synaptic weights evolve under activity-dependent rules."
-            }
-          ],
-          connection: "This book directly shaped how I approached my independent project on Neural Population Dynamics in the Mouse Visual Cortex. Instead of just counting spikes, I built Python pipelines to fit Poisson GLMs on 25 visual cortex neurons, using discrete and continuous log-likelihood metrics to evaluate temporal dependencies. It completely changed how I think about designing event-driven hardware: neural hardware isn't just about routing pulses; it's about preserving the statistical structure of spike timing."
-        }
-      },
-      {
-        id: "pillow-2008",
-        number: "02",
-        title: "Pillow et al. (2008) – Spatio-temporal correlations and visual signaling in a complete neuronal population",
-        authors: "Jonathan W. Pillow, Jonathon Shlens, Liam Paninski, Alexander Sher, Alan M. Litke, E.J. Chichilnisky & Eero P. Simoncelli",
-        publication: "Nature (2008)",
-        kind: "Theoretical Neuroscience",
-        year: "2008",
-        url: "https://www.nature.com/articles/nature07240",
-        details: {
-          whyReading: "I stumbled upon Pillow et al.'s work while trying to figure out how to model interactions between neighboring neurons rather than treating each cell as an isolated unit. I wanted to see how coupled neural populations encode sensory information and whether accounting for inter-neuron correlations actually improves prediction accuracy.",
-          concepts: [
-            {
-              heading: "Coupled GLM Framework",
-              text: "Extends traditional single-cell GLMs by incorporating coupling filters between neurons, allowing the model to capture multi-neuron spike correlations."
-            },
-            {
-              heading: "Information Decoding",
-              text: "Demonstrates that ignoring spike-timing correlations across a population results in losing a significant amount of sensory information."
-            },
-            {
-              heading: "Functional Connectivity",
-              text: "Showcases how statistical dependencies extracted from multi-electrode recordings can reveal the functional network topology without needing explicit anatomical wiring diagrams."
-            }
-          ],
-          connection: "This paper was a major reference when I was setting up my multi-neuronal spike-train analysis pipeline. It inspired me to include auto-regressive history filters and cross-correlation metrics when analyzing the mouse visual cortex dataset. From a hardware engineering perspective, Pillow’s findings reinforce why neuromorphic architectures need efficient on-chip interconnects (like AER mesh routing): biological computation relies heavily on real-time spatial and temporal correlations across neural ensembles."
-        }
-      },
-    ],
-  },
-  {
-    title: "SNN Learning Algorithms & Hardware Plasticity",
-    subtitle: "Exploring biologically plausible learning, STDP, and on-chip learning constraints.",
-    papers: [
-      {
-        id: "hwang-2021",
-        number: "03",
-        title: "Hwang, Kim & Park (2021) – Quantized STDP Weight Transfer for Hardware SNNs",
-        authors: "Yong-Tae Hwang, Young-Mook Kim, and Jong-Sun Park",
-        publication: "IEEE Access / MDPI Applied Sciences (2021)",
-        kind: "SNN Learning & Plasticity",
-        year: "2021",
-        url: "https://ieeexplore.ieee.org/document/9664273",
-        details: {
-          whyReading: "While designing my undergraduate thesis project—a custom SystemVerilog LIF-SNN accelerator—one of my biggest bottlenecks was figure out how to handle synaptic weight resolution inside FPGA memory (BRAM). Floating-point weights are too expensive for low-power digital substrates, so I started digging into literature on quantized weight transfer and hardware-friendly STDP rules to see how others solved this on-chip memory constraint.",
-          concepts: [
-            {
-              heading: "Offline Training to Quantized Transfer",
-              text: "Trains an SNN offline using continuous weights and transfers them to a low-bit-width discrete hardware representation without catastrophic accuracy loss."
-            },
-            {
-              heading: "STDP-Guided Fine-Tuning",
-              text: "Uses a modified, quantized Spike-Timing-Dependent Plasticity (STDP) rule to fine-tune discrete synaptic weights directly on hardware."
-            },
-            {
-              heading: "Memory vs. Accuracy Trade-off",
-              text: "Proves that 8-bit to 16-bit fixed-point weight quantization offers the optimal sweet spot between BRAM resource utilization and classification accuracy."
-            }
-          ],
-          connection: "This paper was directly relevant when I was implementing the 64-channel LIF-SNN processor on the Xilinx Zynq platform. It validated my decision to use a 16-bit fixed-point arithmetic pipeline for distance processing units and helped me design runtime-configurable configuration registers for neuron parameters. It’s a great example of hardware–algorithm co-design in action."
-        }
-      },
-      {
-        id: "fremaux-2016",
-        number: "04",
-        title: "Frémaux & Gerstner (2016) – Neuromodulated STDP & Three-Factor Learning Rules",
-        authors: "Nicolas Frémaux and Wulfram Gerstner",
-        publication: "Frontiers in Neural Circuits (2016)",
-        kind: "SNN Learning & Plasticity",
-        year: "2016",
-        url: "https://www.frontiersin.org/articles/10.3389/fncir.2016.00036/full",
-        details: {
-          whyReading: "Standard pair-based STDP is great for unsupervised feature extraction, but it struggles with goal-directed reinforcement learning because it lacks a global feedback signal. I read Frémaux & Gerstner’s work to understand how biological brains bridge local synaptic plasticity with global reward signals through neuromodulation (dopamine), and how we can translate this into neuromorphic algorithms.",
-          concepts: [
-            {
-              heading: "Three-Factor Learning Framework",
-              text: "Combines pre-synaptic activity (Factor 1), post-synaptic activity (Factor 2), and a global neuromodulatory/reward signal (Factor 3) to update synaptic weights."
-            },
-            {
-              heading: "Eligibility Traces",
-              text: "Introduces the concept of temporary memory traces at the synapse that wait for a delayed reward signal before applying weight changes."
-            },
-            {
-              heading: "Biological Plausibility & Hardware Alignment",
-              text: "Explains how local eligibility traces resolve the temporal credit assignment problem without needing global backpropagation passes."
-            }
-          ],
-          connection: "This paper gave me a much clearer theoretical framework when setting up the Continual Learning Plasticity (CLP-SNN) head for my CLANE project on Intel’s Loihi 2 chip. Loihi’s programmable synaptic microcode allows custom plasticity rules, and understanding three-factor learning showed me how to implement online class-incremental learning without suffering from catastrophic forgetting."
-        }
-      },
-      {
-        id: "huh-2018",
-        number: "05",
-        title: "Huh & Sejnowski (2018) – Gradient Descent for Spiking Neural Networks",
-        authors: "Dongsung Huh and Terrence J. Sejnowski",
-        publication: "arXiv / Salk Institute (2018)",
-        kind: "SNN Learning & Plasticity",
-        year: "2018",
-        url: "https://arxiv.org/abs/1706.04698",
-        details: {
-          whyReading: "One of the fundamental challenges in SNNs is the non-differentiable nature of the spiking threshold function (the derivative of a step function is zero everywhere except at the threshold, where it's undefined). I read Huh & Sejnowski's paper to understand how surrogate gradient descent methods overcome this \"dead neuron\" problem during supervised training.",
-          concepts: [
-            {
-              heading: "Surrogate Gradient Methods",
-              text: "Replaces the non-differentiable step function in the backward pass with a continuous, smooth approximation (like a fast sigmoid or Gaussian derivative)."
-            },
-            {
-              heading: "Recurrent SNN Dynamics",
-              text: "Formulates gradient descent specifically for recurrent spiking networks, enabling them to learn complex temporal dynamics and sequence generation."
-            },
-            {
-              heading: "Phase-Space Optimization",
-              text: "Shows how network state transitions can be optimized directly in continuous state space before discrete spikes are emitted."
-            }
-          ],
-          connection: "This paper formed the backbone of my PyTorch training pipelines for SNN models. Before deploying architectures onto FPGAs or Loihi 2, I train them offline using surrogate gradient descent. Understanding Sejnowski’s mathematical formulation helped me build reproducible evaluation pipelines across multiple random seeds, ensuring high accuracy before converting models to fixed-point hardware representations."
-        }
-      },
-    ],
-  },
-  {
-    title: "Bio-Signal Decoding & Neural Interfaces",
-    subtitle: "Bridging biological motor intent with real-time hardware execution and closed-loop control.",
-    papers: [
-      {
-        id: "del-vecchio-2020",
-        number: "06",
-        title: "Del Vecchio et al. (2020) – HD-sEMG Motor Unit Discharge Analysis",
-        authors: "Alessandro Del Vecchio, et al.",
-        publication: "IEEE Transactions on Biomedical Engineering (2020)",
-        kind: "Bio-Signal Decoding & BCIs",
+        title: "Masanet et al. (2020) – Recalibrating global data center energy-use estimates",
+        authors: "Eric Masanet, Arman Shehabi, Nuoa Lei, Sarah Smith and Jonathan Koomey",
+        publication: "Science (2020)",
+        kind: "Datacenter Energy",
         year: "2020",
-        url: "https://ieeexplore.ieee.org/document/9146380",
+        url: scholar("Recalibrating global data center energy-use estimates Masanet 2020"),
         details: {
-          whyReading: "My long-term goal is to build hardware that decodes human motor intent to control prosthetics and neural interfaces in real time. To do that, I needed to understand what the biological signals (specifically high-density surface EMG) actually represent at the motor unit level, rather than treating raw muscle electrical activity as random noise.",
+          whyReading: "Before working on datacenter power demand, I wanted a reliable baseline. A lot of the numbers quoted about datacenter electricity use are extrapolations, and this paper is one of the most cited attempts to build the estimate bottom-up instead.",
           concepts: [
             {
-              heading: "Motor Unit Decompositions",
-              text: "How HD-sEMG arrays allow us to extract individual motor unit action potential trains (MUAPTs) non-invasively using blind source separation algorithms."
+              heading: "Bottom-Up Estimation",
+              text: "Builds global energy use from installed server, storage and network stock, combined with efficiency trends, instead of scaling up headline traffic figures."
             },
             {
-              heading: "Firing Rate & Force Encoding",
-              text: "Explains the relationship between motor unit discharge rates, recruitment thresholds, and force generation in skeletal muscles."
+              heading: "Efficiency Offsetting Growth",
+              text: "Shows that between 2010 and 2018 computing output grew many times over while total datacenter energy use grew only slightly, thanks to better hardware, virtualization and hyperscale facilities."
             },
             {
-              heading: "Signal Quality & Spatial Sampling",
-              text: "Highlights the importance of spatial resolution (electrode density and channel counts) in avoiding cross-talk between neighboring muscle groups."
+              heading: "Limits of Past Gains",
+              text: "Warns that these efficiency gains may not keep pace with future demand, which makes better monitoring and modelling important."
             }
           ],
-          connection: "This paper provided the physiological rationale when I was designing the front-end for my undergraduate thesis. It inspired my custom 64-channel threshold-based spike encoder, which converts raw analog bio-signals (EEG/EMG) into discrete spike streams before feeding them into my SystemVerilog LIF-SNN hardware accelerator. Understanding motor unit firing characteristics helped me set appropriate spike-encoding thresholds."
+          connection: "This is the starting point for how I think about datacenter demand at UCL and in my upcoming work with the MIT Energy Initiative: any model of grid impact has to start from a defensible estimate of what the facilities draw today."
         }
       },
       {
-        id: "leroux-2023",
-        number: "07",
-        title: "Leroux, Finkbeiner & Neftci (2023) – Online Spiking Transformers for Prosthetics",
-        authors: "Timothée Leroux, Bernd Finkbeiner, and Emre O. Neftci",
-        publication: "Frontiers in Neuroscience (2023)",
-        kind: "Bio-Signal Decoding & BCIs",
-        year: "2023",
-        url: "https://www.frontiersin.org/articles/10.3389/fnins.2023.1171888/full",
+        id: "shehabi-2024",
+        number: "02",
+        title: "Shehabi et al. (2024) – 2024 United States Data Center Energy Usage Report",
+        authors: "Arman Shehabi, Sarah J. Smith, Alex Hubbard, Alex Newkirk, Nuoa Lei, et al.",
+        publication: "Lawrence Berkeley National Laboratory (2024)",
+        kind: "Datacenter Energy",
+        year: "2024",
+        url: scholar("2024 United States Data Center Energy Usage Report Shehabi"),
         details: {
-          whyReading: "Emre Neftci's lab at Jülich/Aachen does incredible work at the intersection of spiking neural networks and low-latency prosthetic control. I read this paper to see how modern attention mechanisms (Transformers) could be adapted to run on spiking neuron dynamics for ultra-fast, real-time myoelectric decoding.",
+          whyReading: "The 2020 picture changed quickly once GPU-heavy AI workloads took off. I read this report to see how the trend line moved and how the authors model future scenarios.",
           concepts: [
             {
-              heading: "Spiking Attention Mechanisms",
-              text: "Replaces standard matrix-multiplication attention with event-driven, spike-based attention logic to reduce computational latency and dynamic power."
+              heading: "AI-Driven Growth",
+              text: "Documents the sharp rise in US datacenter electricity use since 2017, driven largely by GPU-accelerated servers."
             },
             {
-              heading: "Online Streaming Inference",
-              text: "Formulates the transformer model to process continuous streaming EMG data without needing future context windows, enabling sub-50ms control loops."
+              heading: "Scenario Ranges",
+              text: "Projects demand to 2028 as a range rather than a single number, reflecting uncertainty in hardware shipments, utilization and cooling."
             },
             {
-              heading: "Prosthetic Hand Control",
-              text: "Demonstrates robust proportional control over multiple finger degrees of freedom with significantly reduced energy footprints."
+              heading: "Cooling & Infrastructure",
+              text: "Breaks energy use down into IT load and infrastructure overhead, including different cooling technologies."
             }
           ],
-          connection: "This paper heavily influenced two major parts of my work: first, my EEG-Based Brain-Body Interface project, where achieving sub-300ms system latency for GVS control was critical; and second, my current internship at Imperial College London (Kozlov Lab), where I’m developing hybrid CNN–ViT architectures with biologically-inspired gating mechanisms. It's a prime example of combining modern AI architectures with bio-inspired execution."
+          connection: "This report frames the problem I'm most interested in: GPU computing is now a real load on the grid, and understanding its demand profile is a power-systems question as much as a computing one."
         }
       },
     ],
   },
   {
-    title: "Neuromorphic Computing & Hardware",
-    subtitle: "Architectures, AER protocols, and event-driven silicon execution.",
+    title: "Warehouse-Scale Computing & Power Provisioning",
+    subtitle: "How large compute facilities are designed, powered and run, from the server up to the building.",
     papers: [
       {
-        id: "davies-2018",
-        number: "08",
-        title: "Davies et al. (Intel Labs, 2018) – Intel Loihi Neuromorphic Processor",
-        authors: "Mike Davies, Narayan Srinivasa, Lin-Hsiao Lin, Gautham Chinya, Yongqiang Cao, Sri H. Joshi, Andrew Lines, et al.",
-        publication: "IEEE Micro (2018)",
-        kind: "Neuromorphic Hardware",
+        id: "barroso-2018",
+        number: "03",
+        title: "Barroso, Hölzle & Ranganathan (2018) – The Datacenter as a Computer: Designing Warehouse-Scale Machines",
+        authors: "Luiz André Barroso, Urs Hölzle and Parthasarathy Ranganathan",
+        publication: "Morgan & Claypool, Synthesis Lectures on Computer Architecture, 3rd ed. (2018)",
+        kind: "Warehouse-Scale Computing",
         year: "2018",
-        url: "https://ieeexplore.ieee.org/document/8259423",
+        url: scholar("The Datacenter as a Computer Designing Warehouse-Scale Machines third edition"),
         details: {
-          whyReading: "When I began working on Intel's Loihi 2 chip for my CLANE project, I needed to thoroughly understand the architectural principles behind Intel's neuromorphic research processors—specifically how asynchronous mesh routing, programmable microcode, and digital neurocores operate together without a central clock.",
+          whyReading: "Coming from electronics, I knew how to design a single board, but not how thousands of servers are put together into one facility. This book is the standard overview from the people who built Google's datacenters.",
           concepts: [
             {
-              heading: "Asynchronous Manycore Architecture",
-              text: "Uses a network-on-chip (NoC) to connect independent neuromorphic cores that communicate purely through event-driven spike messages."
+              heading: "The Facility as One Machine",
+              text: "Treats a datacenter as a single computer whose hardware, software, power and cooling must be designed together."
             },
             {
-              heading: "Programmable Synaptic Microcode",
-              text: "Allows researchers to program custom local learning rules (like STDP variants and reward-modulated plasticity) directly inside the synaptic memory of each core."
+              heading: "Power Distribution & Cooling",
+              text: "Walks through the power chain from utility feed, through UPS and PDUs, down to the server, and how cooling systems are sized around it."
             },
             {
-              heading: "Energy & Latency Benchmarks",
-              text: "Demonstrates orders-of-magnitude energy efficiency improvements over traditional CPUs and GPUs for sparse, temporal workload execution."
+              heading: "Energy Proportionality & PUE",
+              text: "Explains why servers should use power in proportion to their load, and how Power Usage Effectiveness measures facility overhead."
             }
           ],
-          connection: "This paper served as the reference architecture manual during my development of the CLANE (Spatiotemporal Action Recognition) pipeline on Loihi 2. Understanding Loihi’s mesh routing and core allocation allowed me to optimize an end-to-end spiking pipeline combining a 2D SCNN with a CLP-SNN head, achieving a 5 mJ/sample energy footprint and 16× lower latency compared to an NVIDIA Jetson Orin Nano baseline."
+          connection: "It gives me the system-level picture I need for my research on GPU computing and datacenters, and connects it back to the power electronics side I studied at ITU."
         }
       },
       {
-        id: "indiveri-2011",
-        number: "09",
-        title: "Indiveri et al. (2011) – Neuromorphic Silicon Neuron Circuits",
-        authors: "Giacomo Indiveri, Bernabe Linares-Barranco, Tara Julia Hamilton, Afordanyi van Schaik, Ralph Etienne-Cummings, Tobi Delbruck, Shih-Chii Liu, and Rodney Douglas",
-        publication: "Frontiers in Neuroscience (2011)",
-        kind: "Neuromorphic Hardware",
-        year: "2011",
-        url: "https://www.frontiersin.org/articles/10.3389/fnneu.2011.00073/full",
+        id: "fan-2007",
+        number: "04",
+        title: "Fan, Weber & Barroso (2007) – Power Provisioning for a Warehouse-Sized Computer",
+        authors: "Xiaobo Fan, Wolf-Dietrich Weber and Luiz André Barroso",
+        publication: "ISCA (2007)",
+        kind: "Warehouse-Scale Computing",
+        year: "2007",
+        url: scholar("Power provisioning for a warehouse-sized computer Fan Weber Barroso"),
         details: {
-          whyReading: "This is the foundational landmark paper written by Prof. Giacomo Indiveri, Tobi Delbruck, Shih-Chii Liu, and the pioneers at INI Zurich. I read it to understand the origin of bio-inspired silicon design—how subthreshold analog circuits and Address-Event Representation (AER) protocols emulate real biological ion channels and synapses.",
+          whyReading: "I wanted to understand how operators decide how much power capacity a facility really needs, since that is exactly the number a grid operator cares about.",
           concepts: [
             {
-              heading: "Analog Subthreshold Physics",
-              text: "Exploits the exponential current-voltage relationship of MOSFETs in the subthreshold regime to physical emulate channel conductance and membrane potential dynamics."
+              heading: "Nameplate vs. Real Peak",
+              text: "Shows that actual peak power is well below the sum of server nameplate ratings, and that the gap grows as more machines are aggregated."
             },
             {
-              heading: "Address-Event Representation (AER)",
-              text: "A time-multiplexed digital bus protocol that allows thousands of continuous analog neurons to transmit asynchronous spikes across chip boundaries using binary addresses."
+              heading: "Simple Power Models",
+              text: "Estimates server power from CPU utilization with a simple model that is accurate enough for facility-level planning."
             },
             {
-              heading: "Silicon Neuron Topologies",
-              text: "Compares different circuit implementations of Integrate-and-Fire, Adaptive Exponential, and Conductance-Based silicon neurons."
+              heading: "Oversubscription",
+              text: "Argues that facilities can safely host more servers than nameplate ratings suggest, with power capping as a safety net."
             }
           ],
-          connection: "Reading Indiveri’s foundational work gave me deep appreciation for the history of INI Zurich. On the practical side, understanding AER protocols was essential during my research assistantship at the ITU VLSI CAD Design Lab, where I designed real-time FPGA pipelines for 128×128 DVS (Dynamic Vision Sensor) event cameras, decoding AER streams into time surfaces for gesture recognition."
+          connection: "The same aggregation logic applies when modelling datacenter demand on the grid, which is one of the topics I'll be working on in the datacenter power demand collaboration at MIT."
+        }
+      },
+      {
+        id: "patterson-2021",
+        number: "05",
+        title: "Patterson et al. (2021) – Carbon Emissions and Large Neural Network Training",
+        authors: "David Patterson, Joseph Gonzalez, Quoc Le, Chen Liang, Lluis-Miquel Munguia, Daniel Rothchild, David So, Maud Texier and Jeff Dean",
+        publication: "arXiv (2021)",
+        kind: "Warehouse-Scale Computing",
+        year: "2021",
+        url: "https://arxiv.org/abs/2104.10350",
+        details: {
+          whyReading: "GPU and accelerator workloads are what is driving datacenter growth now. I read this paper to see how the energy of a single large training run is actually measured.",
+          concepts: [
+            {
+              heading: "Measuring Training Energy",
+              text: "Calculates the energy and carbon of several large models from processor type, runtime, datacenter efficiency and grid carbon intensity."
+            },
+            {
+              heading: "Location & Hardware Matter",
+              text: "Shows that the choice of model, processor and datacenter location can change the carbon footprint by orders of magnitude."
+            },
+            {
+              heading: "Reporting Practices",
+              text: "Recommends that energy use be reported alongside accuracy for large ML workloads."
+            }
+          ],
+          connection: "This links my M.Sc. interests in datacenters with the GPU computing side of my upcoming M.Sc. thesis research at MIT."
+        }
+      },
+    ],
+  },
+  {
+    title: "Power Electronics & Power Delivery",
+    subtitle: "The converters and distribution choices that sit between the grid and the chip.",
+    papers: [
+      {
+        id: "erickson-2020",
+        number: "06",
+        title: "Erickson & Maksimović (2020) – Fundamentals of Power Electronics",
+        authors: "Robert W. Erickson and Dragan Maksimović",
+        publication: "Springer, 3rd ed. (2020)",
+        kind: "Power Electronics",
+        year: "2020",
+        url: scholar("Fundamentals of Power Electronics Erickson Maksimovic third edition"),
+        details: {
+          whyReading: "Power electronics is one of my main interests, and this is the textbook I keep returning to for converter analysis and design.",
+          concepts: [
+            {
+              heading: "Steady-State Converter Analysis",
+              text: "Inductor volt-second and capacitor charge balance as a fast way to analyze buck, boost and other topologies."
+            },
+            {
+              heading: "Averaged Modelling & Control",
+              text: "Builds small-signal averaged models of switching converters and uses them to design feedback loops."
+            },
+            {
+              heading: "Magnetics",
+              text: "Practical design of inductors and transformers, including losses."
+            }
+          ],
+          connection: "It underpins the power-supply and protection parts of my board design work, from power rails on the 12-layer FPGA board to TVS protection and EMI filtering on the MIL-STD-1553 bridge."
+        }
+      },
+      {
+        id: "pratt-2007",
+        number: "07",
+        title: "Pratt, Kumar & Aldridge (2007) – Evaluation of 400V DC Distribution in Telco and Data Centers to Improve Energy Efficiency",
+        authors: "Annabelle Pratt, Pavan Kumar and Tomm V. Aldridge",
+        publication: "IEEE INTELEC (2007)",
+        kind: "Power Electronics",
+        year: "2007",
+        url: scholar("Evaluation of 400V DC distribution in telco and data centers to improve energy efficiency"),
+        details: {
+          whyReading: "Every conversion stage between the utility and the processor loses energy. I read this paper to see how much changing the distribution architecture itself could save.",
+          concepts: [
+            {
+              heading: "Counting Conversion Stages",
+              text: "Compares conventional AC distribution with UPS against a high-voltage DC bus with fewer AC/DC and DC/DC conversion steps."
+            },
+            {
+              heading: "End-to-End Efficiency",
+              text: "Multiplies the efficiencies of each stage to compare whole power chains rather than individual converters."
+            },
+            {
+              heading: "Practical Trade-offs",
+              text: "Discusses the safety, standards and equipment availability issues that come with DC distribution."
+            }
+          ],
+          connection: "This is where my power electronics and datacenter interests meet: the efficiency of the power chain inside a facility directly sets how much it draws from the grid."
+        }
+      },
+    ],
+  },
+  {
+    title: "Power Systems Modelling",
+    subtitle: "Dynamic models of the networks that large loads like datacenters connect to.",
+    papers: [
+      {
+        id: "kundur-1994",
+        number: "08",
+        title: "Kundur (1994) – Power System Stability and Control",
+        authors: "Prabha Kundur",
+        publication: "McGraw-Hill (1994)",
+        kind: "Power Systems",
+        year: "1994",
+        url: scholar("Kundur Power System Stability and Control"),
+        details: {
+          whyReading: "My undergraduate thesis on dynamic equivalent modelling needed a solid grounding in how power system components are modelled dynamically, and this is the standard reference.",
+          concepts: [
+            {
+              heading: "Component Models",
+              text: "Dynamic models of synchronous machines, excitation systems and loads that are used in stability studies."
+            },
+            {
+              heading: "Load Modelling",
+              text: "Static and dynamic load models, and why the choice of load model changes simulated system behaviour."
+            },
+            {
+              heading: "Small-Signal & Transient Stability",
+              text: "Methods for analyzing how a power system responds to small disturbances and to large faults."
+            }
+          ],
+          connection: "These models were the foundation of my thesis work in MATLAB/Simulink and DIgSILENT PowerFactory, where the aim was to represent a complex distribution network with a simpler equivalent that keeps its dynamic behaviour."
         }
       },
     ],
@@ -356,79 +346,47 @@ export const literatureCategories = [
 export const literatureReviews = literatureCategories.flatMap((cat) => cat.papers);
 export const reviews = literatureReviews;
 
-export const researchDetailFPGA = {
-  id: "fpga-biosignal-processing",
+export const researchDetailThesis = {
+  id: "dynamic-equivalent-modelling",
   number: "01",
-  title: "FPGA-Based Event-Driven Biosignal Processing Platform",
-  subtitle: "Custom Spiking Neural Network Accelerator in SystemVerilog",
-  type: "Undergraduate Thesis & Poster Presentation",
-  location: "Istanbul Technical University (ITU), Turkey",
-  hardware: "Xilinx Zynq SoC (100 MHz)",
+  title: "Dynamic Equivalent Modelling of Complex Electrical Distribution Networks",
+  subtitle: "Simplified dynamic models of distribution networks for power system studies",
+  type: "Undergraduate Thesis",
+  location: "Istanbul Technical University (ITU), Türkiye",
+  tools: "MATLAB/Simulink, DIgSILENT PowerFactory",
   year: "2026",
   color: "#bf4d31",
   sections: {
     problem: {
-      title: "The Problem I Wanted to Solve",
+      title: "The Problem",
       paragraphs: [
-        "When you try to process bio-signals like EEG or EMG on edge devices (think wearable prosthetics or real-time brain-computer interfaces), traditional microcontrollers hit a hard wall: power consumption and execution latency.",
-        "If you try to run continuous floating-point neural networks on a small battery-powered wearable, the chip heats up, drains the battery in hours, and introduces lag that makes real-time motor control feel unnatural.",
-        "In my undergraduate thesis, I wanted to tackle this exact hardware bottleneck head-on. My goal wasn't just to train another software model in Python, but to design a custom, low-power Spiking Neural Network (SNN) hardware accelerator in SystemVerilog from scratch and deploy it onto a Xilinx Zynq FPGA."
+        "Modern distribution networks are large and contain many loads and distributed generators. Modelling every component in detail makes system-level dynamic studies slow and hard to manage.",
+        "A dynamic equivalent replaces a complex part of the network with a much simpler model that behaves the same way, as seen from the rest of the system."
       ]
     },
     hypothesis: {
-      title: "Why Event-Driven Hardware? (The Hypothesis)",
+      title: "The Approach",
       paragraphs: [
-        "WELL... basically, biological brains don't compute by crunching continuous matrices of numbers at a fixed clock speed :D",
-        "Instead, they operate asynchronously using discrete spikes—meaning neurons only fire and consume energy when meaningful change happens.",
-        "To bring this biological efficiency to silicon:"
+        "In my undergraduate thesis I developed dynamic equivalent models for complex electrical distribution networks."
       ],
       bulletPoints: [
-        "I designed a 64-channel threshold-based spike encoder right at the front-end.",
-        "It converts raw bio-signal streams (EEG/EMG) into discrete spike events before passing them to the SNN cores.",
-        "When the input signal is quiet or static, the hardware pipeline isn't burning dynamic power processing useless zeros."
+        "Built detailed reference models of the distribution network.",
+        "Developed simplified dynamic equivalents of the network.",
+        "Compared the equivalents against the detailed models to check that they reproduce the network's dynamic behaviour."
       ]
     },
     architecture: {
-      title: "What's Under the Hood? (Hardware Architecture)",
-      intro: "Building this required balancing strict FPGA resource limits with high-speed timing closure at 100 MHz:",
+      title: "Tools",
+      intro: "The modelling and analysis were done with two complementary tools:",
       items: [
         {
-          heading: "LIF-SNN Accelerator Core",
-          text: "Fully custom Leaky Integrate-and-Fire (LIF) neuron processing units written in SystemVerilog."
+          heading: "MATLAB/Simulink",
+          text: "Used for building and simulating the dynamic models."
         },
         {
-          heading: "Dual-Port BRAM & Spike FIFO",
-          text: "Optimized dual-port BRAM allocation for instant neuron state and weight retrieval, coupled with a 64-channel spike FIFO to queue asynchronous event bursts without losing data."
-        },
-        {
-          heading: "Runtime Reconfigurability",
-          text: "Designed dedicated configuration registers so parameters like neuron firing thresholds and decay rates can be updated on-the-fly without needing to re-synthesize the FPGA bitstream."
+          heading: "DIgSILENT PowerFactory",
+          text: "Used for power system modelling and analysis of the distribution network."
         }
-      ]
-    },
-    findings: {
-      title: "Key Benchmarks & Findings",
-      intro: "We benchmarked the entire hardware pipeline on the Xilinx Zynq platform at 100 MHz:",
-      items: [
-        {
-          heading: "Sub-millisecond Latency",
-          text: "Achieved real-time spike encoding and classification latency, essential for closed-loop motor interfaces."
-        },
-        {
-          heading: "Low Dynamic Power",
-          text: "Drastically reduced power consumption compared to conventional continuous-sampling FPGA datapaths by leveraging event-driven sparsity."
-        },
-        {
-          heading: "Hardware Verification",
-          text: "Validated fixed-point arithmetic precision, timing closure, and resource utilization across synthetic and recorded bio-signal streams."
-        }
-      ]
-    },
-    abstract: {
-      title: "Poster Abstract",
-      paragraphs: [
-        "Myoelectric and brain-computer interfaces require real-time, low-latency processing of multi-channel bio-signals within tight energy budgets. Traditional continuous-sampling architectures suffer from high dynamic power consumption and memory bandwidth bottlenecks. This project presents an event-driven hardware platform featuring a custom 64-channel LIF-SNN accelerator implemented in SystemVerilog on a Xilinx Zynq FPGA at 100 MHz.",
-        "The platform integrates a threshold-based front-end spike encoder, dual-port BRAM state memory, and a 64-channel spike FIFO to achieve sparse, energy-efficient bio-signal processing. Experimental results demonstrate real-time execution with sub-millisecond latency and significant reductions in dynamic power, offering a scalable hardware foundation for wearable neuroprosthetic controllers."
       ]
     }
   }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { books, goals, literatureCategories, posters, profile, projects, quests, researchDetailFPGA, reviews, updates } from "./content";
+import { books, goals, literatureCategories, posters, profile, projects, quests, researchDetailThesis, reviews, updates } from "./content";
 import GlobeCard from "./GlobeCard";
 import TravelMap from "./TravelMap";
 import TrainingPage from "./TrainingPage";
@@ -61,13 +61,13 @@ function HomePage({ navigate }) {
             <h1>{profile.name}</h1>
             <div className="intro-copy">
               <p>
-                I’m a digital hardware engineer who got hooked on computational neuroscience. I spend my time designing FPGA accelerators and studying spiking neural networks, trying to bridge the gap between silicon architectures and biological intelligence.
+                I’m an electrical engineer interested in power electronics and datacenters. I studied Electrical Engineering at Istanbul Technical University, and along the way I designed PCBs and embedded hardware at Turkish Aerospace, Baykar and the ITU Microelectronics Lab, and worked on FPGA design at Analog Devices.
               </p>
               <p>
-                Right now, I'm working as a research intern at Imperial College London, focusing on hybrid neural network models. Before this, my work was centered on embedded neuromorphic firmware, real-time event-driven pipelines, and neural signal processing.
+                Right now, I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London on a full-ride merit scholarship. From April 2027, I&apos;ll be a visiting researcher with the Shin Group at the MIT Energy Initiative, working on GPU computing modeling and datacenters for my M.Sc. thesis.
               </p>
               <p>
-                When I’m not debugging timing violations or reading up on neural modeling, you’ll probably find me swimming, running, playing football, or climbing the trophy road in Clash Royale.
+                When I’m not debugging a board or reading about datacenter power, you’ll probably find me swimming, running, playing football, or climbing the trophy road in Clash Royale.
               </p>
             </div>
 
@@ -195,7 +195,7 @@ function ResearchDetailPage({ detail, onBack }) {
           </h2>
           <div style={{ color: "#a0a0a0", fontSize: "14px", lineHeight: "1.6", display: "flex", flexWrap: "wrap", gap: "24px", borderTop: "1px solid #2a2a2a", borderBottom: "1px solid #2a2a2a", padding: "14px 0" }}>
             <div><strong style={{ color: "#d0d0d0" }}>Location:</strong> {detail.location}</div>
-            <div><strong style={{ color: "#d0d0d0" }}>Hardware Platform:</strong> {detail.hardware}</div>
+            <div><strong style={{ color: "#d0d0d0" }}>Tools:</strong> {detail.tools}</div>
           </div>
         </header>
 
@@ -300,16 +300,16 @@ function ResearchPage() {
 
       <div className="research-intro-copy">
         <p>
-          Okay I know this has been said a lot, but hear me out. The thing that&apos;s kept me hooked for years is how the brain turns a thought into an actual movement. Like billions of neurons are firing at each other and somehow that turns into something as simple as lifting a finger, and I just want to understand that whole chain and then actually build something that recreates it.
+          My research interests sit where power electronics meets computing: datacenters, the GPUs inside them, and the electrical grid they draw from. Every new wave of compute ends up as a power problem, and that is the part I want to understand.
         </p>
         <p>
-          So far most of my work has been on the engineering side, building spiking hardware and neuromorphic systems, but I&apos;ve been trying to grow the neuroscience side of me too, since I don’t want to build brain-inspired systems without really understanding the brain first. That in-between space is where I want to keep working, moving back and forth between the two instead of settling into just one.
+          During my undergraduate studies at Istanbul Technical University, I focused on power electronics and electronic systems. My thesis was on dynamic equivalent modelling of complex electrical distribution networks, and alongside it I worked with the ITU Microelectronics Lab on high-speed PCB design.
         </p>
         <p>
-          Going forward I want my research to focus on decoding neural activity, especially motor signals, and connecting that directly to how we design low-power neuromorphic systems. I want my master&apos;s to be built around this same direction too, so I can keep growing both sides at the same time.
+          Now I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London, where my main interests are datacenters and power electronics, and I&apos;m working with the UCL Advanced Propulsion Lab.
         </p>
         <p>
-          What I want to get out of all this, long term, is pretty simple. I want someone using a prosthetic hand, or someone with a neurological condition, to be able to control a device in a way that feels natural and doesn&apos;t wear them out. That&apos;s the whole point for me, and I hope one day this work actually reaches the people who need it.
+          From April 2027, I&apos;ll join the Shin Group at the MIT Energy Initiative as a visiting researcher for my M.Sc. thesis. I&apos;ll be working with Prof. Sungho Shin on GPU computing and datacenter systems, and with Deep Deka on datacenter power demand and grid impact modeling, with the goal of submitting a research paper.
         </p>
       </div>
 
@@ -321,14 +321,14 @@ function ResearchPage() {
         <div className="poster-grid">
           <article
             className="poster-card"
-            onClick={() => setSelectedResearch(researchDetailFPGA)}
+            onClick={() => setSelectedResearch(researchDetailThesis)}
             style={{ cursor: "pointer" }}
           >
             <div className="poster-art" style={{ "--poster": "#bf4d31", "--arrow-hover": "#606060" }}>
               <span className="poster-num">01</span>
-              <strong>FPGA-Based Biosignal Processing</strong>
+              <strong>Dynamic Equivalent Modelling of Distribution Networks</strong>
               <p className="poster-art-desc">
-                Design of a custom SystemVerilog LIF-SNN accelerator on Xilinx Zynq with dual-port BRAM and 64-channel EEG/EMG spike encoding.
+                Dynamic equivalent models for complex electrical distribution networks, built in MATLAB/Simulink and DIgSILENT PowerFactory.
               </p>
               <span className="poster-card-arrow">↗</span>
             </div>
@@ -341,15 +341,15 @@ function ResearchPage() {
           <article className="poster-card">
             <div className="poster-art" style={{ "--poster": "#2d5a43", "--arrow-hover": "#606060" }}>
               <span className="poster-num">02</span>
-              <strong>Upcoming in Master</strong>
+              <strong>GPU Computing &amp; Datacenters at MIT</strong>
               <p className="poster-art-desc">
-                Hopefully, once I start my Master&apos;s at the program I want, I&apos;ll be filling this spot with my thesis work.
+                My M.Sc. thesis research with the Shin Group at the MIT Energy Initiative. This spot will hold that work once it&apos;s done.
               </p>
               <span className="poster-card-arrow">↗</span>
             </div>
             <div className="card-meta">
-              <span>Master&apos;s Thesis</span>
-              <time>2026+</time>
+              <span>M.Sc. Thesis (Upcoming)</span>
+              <time>2027</time>
             </div>
           </article>
         </div>
@@ -490,7 +490,7 @@ function ReviewsPage() {
       <header className="section-heading">
         <h2>Literature Review</h2>
         <p style={{ color: "#999999", fontWeight: "300", fontSize: "15px", lineHeight: "1.65", maxWidth: "680px", margin: "14px 0 0" }}>
-          My notes and personal synthesis of foundational papers and textbooks in computational neuroscience, SNN algorithms, and neuromorphic engineering. Reading these helps me make sure the digital hardware accelerators and decoding pipelines I design are actually grounded in biological principles.
+          My notes on papers, reports and textbooks about datacenter energy, warehouse-scale computing, power electronics and power systems. These are the readings behind my work on datacenters and their impact on the grid.
         </p>
       </header>
 
@@ -543,55 +543,99 @@ function CvPage() {
         <header className="cv-heading">
           <h1>Curriculum Vitae</h1>
           <p>
-            Electrical Engineering Student &amp; Computational Neuroscience / Neuromorphic Hardware Researcher.
+            Electrical Engineer · M.Sc. in Electrical Systems and Data Analytics at UCL.
           </p>
         </header>
 
         <section className="cv-section">
-          <h2>Education</h2>
+          <h2>Research Institutions</h2>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>Massachusetts Institute of Technology (MIT)</h3>
+              <time>Apr 2027 — Sep 2027</time>
+            </div>
+            <p className="cv-org">Visiting Researcher, MIT Energy Initiative, Shin Group (Upcoming) — Cambridge, MA</p>
+            <p>M.Sc. thesis research on GPU computing modeling and datacenters.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>University College London (UCL)</h3>
+              <time>Sep 2026 — Present</time>
+            </div>
+            <p className="cv-org">M.Sc. in Electrical Systems and Data Analytics (Full Ride Merit Scholarship) — London, United Kingdom</p>
+            <p>Awarded a full ride merit scholarship, granted to only the top 300 students. Primary interests: Datacenters, Power Electronics.</p>
+          </div>
           <div className="cv-item">
             <div className="cv-item-header">
               <h3>Istanbul Technical University</h3>
               <time>Jun 2021 — Jun 2026</time>
             </div>
             <p className="cv-org">B.Sc. in Electrical Engineering — Istanbul, Türkiye</p>
-            <p>GPA: 3.30 / 4.00 · Class Rank: Top 10% of class.</p>
+            <p>GPA: 3.3 · Ranked 7/67 in class. Primary interests: Power Electronics, Electronic Systems.</p>
           </div>
         </section>
 
         <section className="cv-section">
-          <h2>Research &amp; Professional Experience</h2>
+          <h2>Collaboration Timeline</h2>
           <div className="cv-item">
             <div className="cv-item-header">
-              <h3>Imperial College London</h3>
-              <time>May 2026 — Present</time>
+              <h3>ITU EHB: Microelec Lab</h3>
+              <time>Fall 2024 — Spring 2026</time>
             </div>
-            <p className="cv-org">Summer Intern, Kozlov Lab, Department of Bioengineering — London, UK</p>
-            <p>Developing a hybrid CNN–ViT architecture with a differentiable gating layer for CIFAR-10, achieving 89.1% test accuracy outperforming baseline models.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
-              <h3>Armes Neuroengineering</h3>
-              <time>Jun 2025 — Aug 2025</time>
+              <h3>UCL Engineering: Advanced Propulsion Lab</h3>
+              <time>Summer 2026 — Spring 2027</time>
             </div>
-            <p className="cv-org">Embedded Systems Engineer Intern — Istanbul, Türkiye</p>
-            <p>Profiled and optimized embedded C firmware interfacing with neuromorphic silicon, reducing host-to-chip command latency by 38%.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
-              <h3>Max Planck Institute for Human Cognitive and Brain Sciences</h3>
-              <time>Jun 2024 — Sep 2024</time>
+              <h3>MIT Energy Initiative: Shin Group</h3>
+              <time>Spring 2027 — Summer 2027</time>
             </div>
-            <p className="cv-org">Research Intern, Neural Data Science Group — Leipzig, Germany</p>
-            <p>Developed a modular, physics-informed MRI simulation pipeline generating multi-coil k-space data and quantitative maps with B0/B1 inhomogeneities.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
-              <h3>ITU VLSI CAD Design Laboratory</h3>
-              <time>Dec 2023 — May 2024</time>
+              <h3>MIT Energy Initiative: Data Center Forum</h3>
+              <time>Spring 2027 — Summer 2027</time>
             </div>
-            <p className="cv-org">Undergraduate Research Assistant — Istanbul, Türkiye</p>
-            <p>Designed a real-time SystemVerilog FPGA pipeline on Xilinx Zynq for 128×128 DVS gesture recognition with 16-bit fixed-point inference.</p>
+          </div>
+        </section>
+
+        <section className="cv-section">
+          <h2>Professional Experience</h2>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>MIT Energy Initiative — Shin Group</h3>
+              <time>Apr 2027 — Sep 2027</time>
+            </div>
+            <p className="cv-org">Visiting Researcher (Upcoming) — Cambridge, MA</p>
+            <p>Joint research with Prof. Sungho Shin on GPU computing and datacenter systems. Collaboration with Deep Deka on data center power demand and grid impact modeling. Targeting a research paper for submission.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>Turkish Aerospace (TUSAŞ)</h3>
+              <time>Jul 2026 — Sep 2026</time>
+            </div>
+            <p className="cv-org">Electrical Design Engineer Intern — Ankara, Türkiye</p>
+            <p>Designed a MIL-STD-1553 to Ethernet bridge board using an STM32 microcontroller and HI-3584 transceiver. Implemented TVS protection and EMI filtering to address MIL-STD-461 requirements. Developed schematics and a 4-layer PCB using Altium Designer.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>Baykar Technologies</h3>
+              <time>May 2026 — Jul 2026</time>
+            </div>
+            <p className="cv-org">Electronic System Design Intern — Istanbul, Türkiye</p>
+            <p>Designed an STM32F407-based USB-to-UART converter with automatic RS-232/485/422 protocol switching. Developed schematics and PCB layout, optimizing signal integrity.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>ITU Microelectronics Lab</h3>
+              <time>Oct 2024 — May 2026</time>
+            </div>
+            <p className="cv-org">Embedded Systems Assistant (Part-Time) — Istanbul, Türkiye</p>
+            <p>Designed a 12-layer PCB integrating FPGA and DDR memory using Mentor Xpedition. Applied layout practices for power supplies, sensing circuits, differential pairs, and length-matched traces.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
@@ -599,7 +643,24 @@ function CvPage() {
               <time>Jun 2023 — Aug 2023</time>
             </div>
             <p className="cv-org">Digital Design / FPGA Engineering Intern — Istanbul, Türkiye</p>
-            <p>Redesigned timing-critical FPGA/SoC datapaths using asynchronous Sutherland micropipelines, boosting maximum operating frequency from 480 MHz to over 800 MHz (67% speedup).</p>
+            <p>Worked on digital design and FPGA engineering as part of an engineering internship. Built UVM-like verification environments and ran formal protocol checks under strict constraints. Boosted internal prototype operating frequency from 480 MHz to over 800 MHz (a 67% increase).</p>
+          </div>
+        </section>
+
+        <section className="cv-section">
+          <h2>Projects &amp; Thesis</h2>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>Dynamic Equivalent Modelling of Complex Electrical Distribution Networks</h3>
+            </div>
+            <p className="cv-org">Undergraduate Thesis</p>
+            <p>Developed dynamic equivalent models for complex electrical distribution networks. Used MATLAB/Simulink and DIgSILENT PowerFactory for modelling and analysis.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>RISC-V Architecture Project</h3>
+            </div>
+            <p>Worked on a RISC-V architecture project as part of undergraduate engineering studies.</p>
           </div>
         </section>
 
@@ -607,12 +668,12 @@ function CvPage() {
           <h2>Technical Skills &amp; Languages</h2>
           <div className="cv-skills-grid">
             <div>
-              <h4>Hardware Design &amp; EDA</h4>
-              <p>RTL Design, SystemVerilog / Verilog, FPGA Acceleration (Xilinx Zynq), AXI4-Stream, Synopsys VCS / DC / PT</p>
+              <h4>PCB &amp; Hardware Design</h4>
+              <p>Altium Designer, Mentor Xpedition, STM32, EMI/TVS Protection, Signal Integrity, FPGA &amp; DDR Layout</p>
             </div>
             <div>
-              <h4>Neuromorphic &amp; Software</h4>
-              <p>SNNs (Loihi 2), Event Cameras (DVS / AER), Python (PyTorch), C, RISC-V Assembly</p>
+              <h4>Power Systems &amp; Digital Design</h4>
+              <p>MATLAB/Simulink, DIgSILENT PowerFactory, FPGA Design, UVM-like Verification, RISC-V</p>
             </div>
             <div>
               <h4>Languages</h4>
@@ -647,28 +708,27 @@ function NowPage() {
         </p>
         <p>Currently in: 🇬🇧 London, United Kingdom</p>
 
-        <h3>Research Internship at Imperial</h3>
+        <h3>M.Sc. at UCL</h3>
         <p>
-          Most of my time right now goes into my internship at the Department of Bioengineering,
-          Imperial College London. I&apos;m working on hybrid neural network architectures,
-          specifically combining convolutional and transformer-based models for classification tasks.
-          It&apos;s been a great way to get closer to computational neuroscience from the software side
-          while keeping my hardware instincts sharp.
+          Most of my time right now goes into my M.Sc. in Electrical Systems and Data Analytics
+          at University College London, which I&apos;m doing on a full-ride merit scholarship.
+          My main interests here are datacenters and power electronics, and I&apos;m also working
+          with the UCL Advanced Propulsion Lab.
         </p>
 
-        <h3>Preparing My NSC Application</h3>
+        <h3>Getting Ready for MIT</h3>
         <p>
-          I&apos;m applying to the MSc Neural Systems and Computation program at UZH and ETH Zürich.
-          Been reading a lot about INI&apos;s research, reached out to a few professors, and had some
-          really good conversations. Still figuring out exactly where I fit in, but the more I dig
-          into it, the more it makes sense.
+          In April 2027 I&apos;ll join the Shin Group at the MIT Energy Initiative as a visiting
+          researcher for my M.Sc. thesis. I&apos;ll be working on GPU computing and datacenter
+          systems with Prof. Sungho Shin, and on datacenter power demand and grid impact modeling
+          with Deep Deka. Right now I&apos;m preparing the background for that work.
         </p>
 
         <h3>Reading</h3>
         <p>
-          Working through theoretical neuroscience material to bridge my hardware background with
-          the biological side of things. The gap between silicon and biology is smaller than
-          you&apos;d think, yet also much larger.
+          Working through papers and reports on datacenter energy use, power provisioning and power
+          electronics. Every jump in computing ends up as a question about power, and that&apos;s
+          the part I want to understand better.
         </p>
 
         <h3>Training</h3>
@@ -679,7 +739,7 @@ function NowPage() {
         </p>
 
         <hr />
-        <p><em>Last updated: July 2026</em></p>
+        <p><em>Last updated: December 2026</em></p>
       </article>
     </section>
   );
@@ -724,13 +784,15 @@ const toolSections = [
       ["SvelteKit", "Web application framework"],
       ["THREE.js", "Interactive 3D experiences"],
       ["Vite", "Development and build tooling"],
-      ["Loihi 2", "On-chip SNN inference"],
-      ["Verilog/SystemVerilog", "FPGA RTL and accelerator design"],
-      ["Synopsys VCS/DC/PT", "Simulation, synthesis, and timing"],
-      ["Python", "ML pipelines and research tooling"],
+      ["Altium Designer", "Schematics and PCB layout"],
+      ["Mentor Xpedition", "High-speed, multi-layer PCB design"],
+      ["MATLAB/Simulink", "Modelling and simulation"],
+      ["DIgSILENT PowerFactory", "Power system modelling and analysis"],
+      ["STM32", "Embedded hardware and firmware"],
+      ["Verilog/SystemVerilog", "FPGA design and verification"],
+      ["Python", "Data analysis and research tooling"],
       ["C", "Embedded firmware and device interfaces"],
-      ["RISC-V Assembly", "Low-level embedded programming"],
-      ["Tcl", "EDA workflow automation"],
+      ["RISC-V", "Computer architecture"],
     ],
   },
   {
@@ -820,7 +882,7 @@ function GoalsPage() {
         <header className="goals-heading">
           <h1>2026 Goals</h1>
           <p>Study, work, health and life goals for the year</p>
-          <p>8/14 completed</p>
+          <p>9/14 completed</p>
         </header>
 
         <div className="goals-grid">
@@ -834,6 +896,7 @@ function GoalsPage() {
               "Graduate",
               "Earn a 3.3+ GPA",
               "Get an internship",
+              "Choose a good university for my master's",
             ].includes(goal);
 
             return (
