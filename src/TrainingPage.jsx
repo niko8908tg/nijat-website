@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import rawData from "./trainingDataParsed.json";
-import trainingStyles from "../Training _ Pedro Araújo_files/_slug_.1PXzLZaY.css?raw";
-import fontStyles from "../Training _ Pedro Araújo_files/css2?raw";
+import trainingStyles from "./training-styles/training.css?raw";
+import fontStyles from "./training-styles/fonts.css?raw";
 
 const oe = new Set([
   "running", "trail_running", "treadmill_running", "cycling", "indoor_cycling",
