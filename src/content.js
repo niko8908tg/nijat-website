@@ -15,7 +15,7 @@ export const profile = {
 };
 
 export const updates = [
-  { title: "CV updated with UCL and the MIT Energy Initiative", date: "Dec 2026", targetPage: "cv" },
+  { title: "CV updated with the UCL Dynamic Systems Lab and my MIT thesis topic", date: "Dec 2026", targetPage: "cv" },
   { title: "Research page updated with my undergraduate thesis", date: "Dec 2026", targetPage: "research" },
   { title: "Literature Review updated with datacenter & power electronics notes", date: "Dec 2026", targetPage: "reviews" },
 ];

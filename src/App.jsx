@@ -64,7 +64,7 @@ function HomePage({ navigate }) {
                 I’m an electrical engineer interested in power electronics and datacenters. I studied Electrical Engineering at Istanbul Technical University, and along the way I designed PCBs and embedded hardware at Turkish Aerospace, Baykar and the ITU Microelectronics Lab, and worked on FPGA design at Analog Devices.
               </p>
               <p>
-                Right now, I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London on a full-ride merit scholarship. From April 2027, I&apos;ll be a visiting researcher with the Shin Group at the MIT Energy Initiative, working on GPU computing modeling and datacenters for my M.Sc. thesis.
+                Right now, I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London on a full-ride merit scholarship. From April 2027, I&apos;ll be a visiting researcher with the Shin Group at the MIT Energy Initiative, working on GPU computing modeling and datacenters for my M.Sc. thesis. Since October 2026, I&apos;ve also been working with Prof. Yukun Hu at the UCL Dynamic Systems Lab on EMC for AI data centres.
               </p>
               <p>
                 When I’m not debugging a board or reading about datacenter power, you’ll probably find me swimming, running, playing football, or climbing the trophy road in Clash Royale.
@@ -306,10 +306,10 @@ function ResearchPage() {
           During my undergraduate studies at Istanbul Technical University, I focused on power electronics and electronic systems. My thesis was on dynamic equivalent modelling of complex electrical distribution networks, and alongside it I worked with the ITU Microelectronics Lab on high-speed PCB design.
         </p>
         <p>
-          Now I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London, where my main interests are datacenters and power electronics, and I&apos;m working with the UCL Advanced Propulsion Lab.
+          Now I&apos;m doing my M.Sc. in Electrical Systems and Data Analytics at University College London, where my main interests are datacenters and power electronics, and I&apos;m working with Prof. Yukun Hu at the UCL Dynamic Systems Lab on electromagnetic compatibility (EMC) for AI data centres, motivated by NVIDIA&apos;s 800 VDC power architecture. I&apos;m also supporting the group&apos;s load prediction and power management project on the modelling side.
         </p>
         <p>
-          From April 2027, I&apos;ll join the Shin Group at the MIT Energy Initiative as a visiting researcher for my M.Sc. thesis. I&apos;ll be working with Prof. Sungho Shin on GPU computing and datacenter systems, and with Deep Deka on datacenter power demand and grid impact modeling, with the goal of submitting a research paper.
+          From April 2027, I&apos;ll join the Shin Group at the MIT Energy Initiative as a visiting researcher for my M.Sc. thesis. I&apos;ll be working with Prof. Sungho Shin on GPU computing and datacenter systems, and with Deep Deka on datacenter power demand and grid impact modeling, with the goal of submitting a research paper. My thesis is titled <em>Assessment of Data Centre Power Transients: From Rack-Level Dynamics to Grid-Level Impacts</em>, with a comparative assessment of UK and US grid requirements.
         </p>
       </div>
 
@@ -343,7 +343,7 @@ function ResearchPage() {
               <span className="poster-num">02</span>
               <strong>GPU Computing &amp; Datacenters at MIT</strong>
               <p className="poster-art-desc">
-                My M.Sc. thesis research with the Shin Group at the MIT Energy Initiative. This spot will hold that work once it&apos;s done.
+                Assessment of data centre power transients, from rack-level dynamics to grid-level impacts. My M.Sc. thesis with the Shin Group at the MIT Energy Initiative.
               </p>
               <span className="poster-card-arrow">↗</span>
             </div>
@@ -555,7 +555,7 @@ function CvPage() {
               <time>Apr 2027 — Sep 2027</time>
             </div>
             <p className="cv-org">Visiting Researcher, MIT Energy Initiative, Shin Group (Upcoming) — Cambridge, MA</p>
-            <p>M.Sc. thesis research on GPU computing modeling and datacenters.</p>
+            <p>M.Sc. thesis research on GPU computing modeling and datacenters. Thesis: <em>Assessment of Data Centre Power Transients: From Rack-Level Dynamics to Grid-Level Impacts</em>, with a comparative assessment of UK and US grid requirements.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
@@ -585,7 +585,7 @@ function CvPage() {
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
-              <h3>UCL Engineering: Advanced Propulsion Lab</h3>
+              <h3>UCL Engineering: Dynamic Systems Lab</h3>
               <time>Summer 2026 — Spring 2027</time>
             </div>
           </div>
@@ -612,6 +612,14 @@ function CvPage() {
             </div>
             <p className="cv-org">Visiting Researcher (Upcoming) — Cambridge, MA</p>
             <p>Joint research with Prof. Sungho Shin on GPU computing and datacenter systems. Collaboration with Deep Deka on data center power demand and grid impact modeling. Targeting a research paper for submission.</p>
+          </div>
+          <div className="cv-item">
+            <div className="cv-item-header">
+              <h3>UCL Engineering — Dynamic Systems Lab</h3>
+              <time>Oct 2026 — Present</time>
+            </div>
+            <p className="cv-org">Graduate Researcher — London, United Kingdom</p>
+            <p>Working with Prof. Yukun Hu on electromagnetic compatibility (EMC) for AI data centres, as the group extends its research from electric vehicle EMC to data centre EMC. Research motivated by NVIDIA&apos;s 800 VDC power architecture for next-generation AI data centres. Supporting the group&apos;s load prediction and power management project, contributing to system modelling.</p>
           </div>
           <div className="cv-item">
             <div className="cv-item-header">
@@ -712,8 +720,10 @@ function NowPage() {
         <p>
           Most of my time right now goes into my M.Sc. in Electrical Systems and Data Analytics
           at University College London, which I&apos;m doing on a full-ride merit scholarship.
-          My main interests here are datacenters and power electronics, and I&apos;m also working
-          with the UCL Advanced Propulsion Lab.
+          My main interests here are datacenters and power electronics. Since October, I&apos;ve
+          also been working with Prof. Yukun Hu at the UCL Dynamic Systems Lab on EMC for AI
+          data centres, inspired by NVIDIA&apos;s 800 VDC architecture, and helping with the
+          modelling for the group&apos;s load prediction and power management project.
         </p>
 
         <h3>Getting Ready for MIT</h3>
@@ -721,7 +731,9 @@ function NowPage() {
           In April 2027 I&apos;ll join the Shin Group at the MIT Energy Initiative as a visiting
           researcher for my M.Sc. thesis. I&apos;ll be working on GPU computing and datacenter
           systems with Prof. Sungho Shin, and on datacenter power demand and grid impact modeling
-          with Deep Deka. Right now I&apos;m preparing the background for that work.
+          with Deep Deka. The thesis will assess data centre power transients, from rack-level
+          dynamics to grid-level impacts, and compare UK and US grid requirements. Right now
+          I&apos;m preparing the background for that work.
         </p>
 
         <h3>Reading</h3>
